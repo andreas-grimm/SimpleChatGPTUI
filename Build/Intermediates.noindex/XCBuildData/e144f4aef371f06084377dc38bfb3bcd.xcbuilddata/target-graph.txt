@@ -1,2 +1,0 @@
-Target dependency graph (1 target)
-Target 'SimpleChatGPTUI' in project 'SimpleChatGPTUI' (no dependencies)
