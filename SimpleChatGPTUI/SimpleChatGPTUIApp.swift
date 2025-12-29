@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Combine
 
 /// Observable object to manage settings window state
 class AppState: ObservableObject {
@@ -36,3 +37,4 @@ struct SimpleChatGPTUIApp: App {
         }
     }
 }
+

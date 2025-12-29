@@ -15,7 +15,7 @@ private enum OpenAIConfig {
     
     /// API key for authenticating requests to OpenAI
     /// Note: In production, this should be stored securely (e.g., Keychain, environment variable)
-    static let apiKey = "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"
+    static let apiKey = ""
 }
 
 // MARK: - API Request/Response Models
