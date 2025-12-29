@@ -10,7 +10,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			46FM6ThodDT6QQ+T1XVG6/vXBBI=
+			Dxi4UoNbGnXiq6PRWlzFZlnDzSk=
 			</data>
 			<key>requirement</key>
 			<string>identifier "SimpleChatGPTUI.debug" and anchor apple generic and certificate leaf[subject.CN] = "Apple Development: Andreas Grimm (54HGM56MLZ)" and certificate 1[field.1.2.840.113635.100.6.2.1] /* exists */</string>
