@@ -6,10 +6,11 @@
 //
 
 import Foundation
+import Observation
 
 /// Manages application settings with local persistence
 /// Stores API key, model, and temperature using UserDefaults
-class SettingsManager: ObservableObject {
+@Observable class SettingsManager {
     /// Shared singleton instance
     static let shared = SettingsManager()
     
@@ -24,22 +25,24 @@ class SettingsManager: ObservableObject {
     private enum Defaults {
         static let model = "gpt-3.5-turbo"
         static let temperature = 0.7
+        // Default API key from OpenAIConfig (will be replaced when user enters their own)
+        static let apiKey = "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"
     }
     
     /// Published properties for SwiftUI binding
-    @Published var apiKey: String {
+    var apiKey: String {
         didSet {
             UserDefaults.standard.set(apiKey, forKey: Keys.apiKey)
         }
     }
     
-    @Published var model: String {
+    var model: String {
         didSet {
             UserDefaults.standard.set(model, forKey: Keys.model)
         }
     }
     
-    @Published var temperature: Double {
+    var temperature: Double {
         didSet {
             UserDefaults.standard.set(temperature, forKey: Keys.temperature)
         }
@@ -48,8 +51,13 @@ class SettingsManager: ObservableObject {
     /// Private initializer to enforce singleton pattern
     /// Loads saved settings from UserDefaults or uses defaults
     private init() {
-        // Load API key from UserDefaults (empty string if not set)
-        self.apiKey = UserDefaults.standard.string(forKey: Keys.apiKey) ?? ""
+        // Load API key from UserDefaults, or use default if not set
+        // When user enters a key, it will replace this default value
+        if let storedKey = UserDefaults.standard.string(forKey: Keys.apiKey), !storedKey.isEmpty {
+            self.apiKey = storedKey
+        } else {
+            self.apiKey = Defaults.apiKey
+        }
         
         // Load model from UserDefaults or use default
         self.model = UserDefaults.standard.string(forKey: Keys.model) ?? Defaults.model
@@ -71,7 +79,7 @@ class SettingsManager: ObservableObject {
     
     /// Resets all settings to default values
     func resetToDefaults() {
-        apiKey = ""
+        apiKey = Defaults.apiKey
         model = Defaults.model
         temperature = Defaults.temperature
     }

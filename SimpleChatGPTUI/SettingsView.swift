@@ -11,7 +11,7 @@ import SwiftUI
 /// Allows users to enter API key, model, and temperature
 struct SettingsView: View {
     /// Reference to the shared settings manager
-    @ObservedObject private var settings = SettingsManager.shared
+    @Bindable private var settings = SettingsManager.shared
     
     /// Environment variable to dismiss the sheet
     @Environment(\.dismiss) private var dismiss

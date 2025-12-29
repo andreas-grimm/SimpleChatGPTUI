@@ -271,8 +271,10 @@ enum ChatGPTError: LocalizedError {
 /// Kept for reference but should be removed or moved to a separate CLI module
 /// - Parameter prompt: The user's prompt text
 func callChatGPT(prompt: String) {
-    let model = OpenAIConfig.defaultModel
-    let apiKey = OpenAIConfig.apiKey
+    // Use settings from SettingsManager (entered key replaces default)
+    let settings = SettingsManager.shared
+    let model = settings.model
+    let apiKey = settings.apiKey
     
     // Make API call
     callOpenAI(apiKey: apiKey, prompt: prompt, model: model)
