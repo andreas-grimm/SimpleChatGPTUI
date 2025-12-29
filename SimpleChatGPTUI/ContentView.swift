@@ -51,6 +51,9 @@ struct ContentView: View {
     /// Shared instance of the ChatGPT service for making API calls
     private let chatGPTService = ChatGPTService.shared
     
+    /// Environment object for app state (settings window)
+    @EnvironmentObject private var appState: AppState
+    
     // MARK: - Body
     
     /// Main view body - three-section layout: header, messages, input
@@ -67,7 +70,7 @@ struct ContentView: View {
     
     // MARK: - View Components
     
-    /// Header section with app title and clear button
+    /// Header section with app title and action buttons
     /// Uses regularMaterial background for native macOS appearance
     private var headerView: some View {
         HStack {
@@ -80,6 +83,13 @@ struct ContentView: View {
                 .fontWeight(.semibold)
             
             Spacer()
+            
+            Button(action: openSettings) {
+                Image(systemName: "gearshape")
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .help("Settings")
             
             Button(action: clearMessages) {
                 Image(systemName: "trash")
@@ -299,6 +309,11 @@ struct ContentView: View {
             messages.removeAll()
         }
     }
+    
+    /// Opens the settings window
+    private func openSettings() {
+        appState.showSettings = true
+    }
 }
 
 // MARK: - Message Bubble Component
@@ -357,4 +372,5 @@ struct MessageBubble: View {
 
 #Preview {
     ContentView()
+        .environmentObject(AppState())
 }

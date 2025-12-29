@@ -99,14 +99,23 @@ class ChatGPTService {
     /// This method maintains conversation context by sending the entire message history,
     /// allowing ChatGPT to understand the full conversation flow.
     func sendMessage(messages: [(role: String, content: String)]) async throws -> String {
+        // Get settings from SettingsManager
+        let settings = SettingsManager.shared
+        
+        // Validate that API key is configured
+        guard settings.isConfigured else {
+            throw ChatGPTError.apiKeyMissing
+        }
+        
         // Convert tuple format to OpenAI's Message format
         let openAIMessages = messages.map { OpenAIRequest.Message(role: $0.role, content: $0.content) }
         
-        // Make the API call with the default model
+        // Make the API call with settings from SettingsManager
         return try await callOpenAIAsync(
-            apiKey: OpenAIConfig.apiKey,
+            apiKey: settings.apiKey,
             messages: openAIMessages,
-            model: OpenAIConfig.defaultModel
+            model: settings.model,
+            temperature: settings.temperature
         )
     }
     
@@ -115,6 +124,7 @@ class ChatGPTService {
     ///   - apiKey: OpenAI API key for authentication
     ///   - messages: Array of formatted messages for the API
     ///   - model: Model identifier to use
+    ///   - temperature: Temperature setting for the API request
     /// - Returns: The response content string
     /// - Throws: `ChatGPTError` with detailed error information
     ///
@@ -126,7 +136,8 @@ class ChatGPTService {
     private func callOpenAIAsync(
         apiKey: String,
         messages: [OpenAIRequest.Message],
-        model: String
+        model: String,
+        temperature: Double
     ) async throws -> String {
         // Construct the API endpoint URL
         guard let url = URL(string: OpenAIConfig.apiURL) else {
@@ -143,7 +154,7 @@ class ChatGPTService {
         let requestBody = OpenAIRequest(
             model: model,
             messages: messages,
-            temperature: OpenAIConfig.defaultTemperature
+            temperature: temperature
         )
         
         // Encode the request body to JSON
